@@ -110,18 +110,18 @@ export default function GymWebsite() {
           >
             <span className="sr-only">Menu</span>
             <div className="space-y-1.5">
-              <span className={`block h-0.5 w-6 bg-zinc-100 transition ₹{menuOpen ? "translate-y-2 rotate-45" : ""}`}></span>
-              <span className={`block h-0.5 w-6 bg-zinc-100 transition ₹{menuOpen ? "opacity-0" : ""}`}></span>
-              <span className={`block h-0.5 w-6 bg-zinc-100 transition ₹{menuOpen ? "-translate-y-2 -rotate-45" : ""}`}></span>
+              <span className={`block h-0.5 w-6 bg-zinc-100 transition ${menuOpen ? "translate-y-2 rotate-45" : ""}`}></span>
+              <span className={`block h-0.5 w-6 bg-zinc-100 transition ${menuOpen ? "opacity-0" : ""}`}></span>
+              <span className={`block h-0.5 w-6 bg-zinc-100 transition ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`}></span>
             </div>
           </button>
         </div>
 
         {/* Mobile Drawer */}
         <div
-          className={`md:hidden fixed inset-0 z-40 bg-zinc-950/95 backdrop-blur transition-opacity ₹{menuOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
+          className={`md:hidden fixed inset-0 z-40 bg-zinc-950/95 backdrop-blur transition-opacity ${menuOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
         >
-          <div className={`absolute right-0 top-[64px] w-full origin-top bg-zinc-900 p-6 shadow-xl transition ₹{menuOpen ? "scale-y-100" : "scale-y-0"}`}>
+          <div className={`absolute right-0 top-[64px] w-full origin-top bg-zinc-900 p-6 shadow-xl transition ${menuOpen ? "scale-y-100" : "scale-y-0"}`}>
             <div className="flex flex-col gap-4">
               {navItems.map((item) => (
                 <button
@@ -353,7 +353,7 @@ export default function GymWebsite() {
             ].map((tier) => (
               <div
                 key={tier.name}
-                className={`relative rounded-2xl border p-6 transition ₹{tier.highlight ? "border-red-500/40 bg-gradient-to-b from-red-600/10 to-transparent" : "border-white/5 bg-zinc-900/40"}`}
+                className={`relative rounded-2xl border p-6 transition ${tier.highlight ? "border-red-500/40 bg-gradient-to-b from-red-600/10 to-transparent" : "border-white/5 bg-zinc-900/40"}`}
               >
                 {tier.highlight && (
                   <div className="absolute right-4 top-4 rounded-full bg-red-600/90 px-3 py-1 text-xs font-semibold">Best Value</div>
@@ -371,7 +371,7 @@ export default function GymWebsite() {
                     </li>
                   ))}
                 </ul>
-                <button className={`mt-6 w-full rounded-xl px-4 py-2 text-sm font-semibold transition ₹{tier.highlight ? "bg-red-600 text-white hover:bg-red-500" : "border border-white/10 bg-white/5 text-white hover:bg-white/10"}`}>
+                <button className={`mt-6 w-full rounded-xl px-4 py-2 text-sm font-semibold transition ${tier.highlight ? "bg-red-600 text-white hover:bg-red-500" : "border border-white/10 bg-white/5 text-white hover:bg-white/10"}`}>
                   Choose {tier.name}
                 </button>
               </div>
@@ -428,7 +428,7 @@ export default function GymWebsite() {
                   e.preventDefault();
                   const form = e.currentTarget;
                   const data = Object.fromEntries(new FormData(form));
-                  alert(`Thanks, ₹{data.name || "friend"}! We\'ll get back to you at ₹{data.email || "your email"}.`);
+                  alert(`Thanks, ${'${'}data.name || "friend"}! We'll get back to you at ${'${'}data.email || "your email"}.`);
                   form.reset();
                 }}
               >
